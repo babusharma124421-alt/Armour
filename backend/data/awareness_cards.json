@@ -1,0 +1,116 @@
+{
+  "cards": [
+    {
+      "id": 1,
+      "title": "Digital Arrest Scam",
+      "emoji": "🚔",
+      "category": "Impersonation",
+      "summary": "Scammers pretend to be police/CBI and claim you are 'digitally arrested' until you pay.",
+      "details": [
+        "They demand you stay on the call and not tell anyone.",
+        "They use fear, urgency and fake 'case numbers'.",
+        "They ask for Aadhaar, OTP, or money transfers to 'clear your name'.",
+        "Real law enforcement never demands money over a phone call."
+      ],
+      "safety_tip": "Hang up. Call 1930 or visit cybercrime.gov.in to verify."
+    },
+    {
+      "id": 2,
+      "title": "AI Voice Cloning",
+      "emoji": "🎙️",
+      "category": "Deepfake",
+      "summary": "Scammers clone a family member's voice to beg for urgent money.",
+      "details": [
+        "A few seconds of audio from social media is enough to clone a voice.",
+        "They create emergencies: 'I've been in an accident, send money now'.",
+        "They avoid video calls and push for instant payment.",
+        "Always verify with a personal secret question."
+      ],
+      "safety_tip": "Call them back on a known number and share a code word only family knows."
+    },
+    {
+      "id": 3,
+      "title": "KYC / Bank Fraud",
+      "emoji": "🏦",
+      "category": "Financial",
+      "summary": "Fake bank executives claim your account will be blocked unless you 'complete KYC'.",
+      "details": [
+        "They send look-alike links (phishing) to steal credentials.",
+        "They ask for OTP, CVV, UPI PIN, or screen sharing.",
+        "They may ask you to install AnyDesk/TeamViewer.",
+        "They pressure you with urgency and threats."
+      ],
+      "safety_tip": "Never share OTP/CVV/PIN. Use only the official bank app or branch."
+    },
+    {
+      "id": 4,
+      "title": "Lottery / Prize Scam",
+      "emoji": "🎁",
+      "category": "Lure",
+      "summary": "You are told you won a huge lottery and must pay a small fee to receive it.",
+      "details": [
+        "If you didn't enter a draw, you can't win it.",
+        "They ask for an advance 'tax' or 'processing fee'.",
+        "The prize never arrives and more payments are demanded.",
+        "They may use logos of well-known companies."
+      ],
+      "safety_tip": "Legitimate winnings never require upfront fees. Ignore and report."
+    },
+    {
+      "id": 5,
+      "title": "Remote Access Trap",
+      "emoji": "📱",
+      "category": "Tech",
+      "summary": "Fraudsters ask you to install screen-sharing apps to 'fix' or 'verify' something.",
+      "details": [
+        "AnyDesk, TeamViewer, QuickSupport give full control of your phone.",
+        "They can read OTPs and approve transactions silently.",
+        "They often combine this with a bank or technical support story.",
+        "Once installed, they can drain accounts in minutes."
+      ],
+      "safety_tip": "Never install remote-access apps on a stranger's request."
+    },
+    {
+      "id": 6,
+      "title": "OTP & UPI PIN Safety",
+      "emoji": "🔐",
+      "category": "Hygiene",
+      "summary": "OTP and UPI PIN are digital signatures. Sharing them = losing money.",
+      "details": [
+        "No bank, company, or government body ever asks for OTP or UPI PIN.",
+        "Entering UPI PIN sends money OUT, it never 'receives' money.",
+        "Don't save card details on unfamiliar sites.",
+        "Set transaction limits and enable instant bank alerts."
+      ],
+      "safety_tip": "Treat OTP, CVV and UPI PIN like your ATM PIN — never share."
+    },
+    {
+      "id": 7,
+      "title": "Job & Task Fraud",
+      "emoji": "💼",
+      "category": "Lure",
+      "summary": "Like/rate tasks or fake part-time jobs pay small amounts then demand big deposits.",
+      "details": [
+        "First few tasks pay to build trust.",
+        "Then you are asked to deposit money to 'unlock bigger earnings'.",
+        "Withdrawals get blocked and more deposits are demanded.",
+        "Often run through Telegram/WhatsApp groups."
+      ],
+      "safety_tip": "If it pays to like videos or asks deposits upfront, it is a scam."
+    },
+    {
+      "id": 8,
+      "title": "Report in 60 Minutes",
+      "emoji": "⏱️",
+      "category": "Response",
+      "summary": "Speed matters. Money lost in cyber fraud can often be frozen if reported fast.",
+      "details": [
+        "Call 1930 immediately (ideally within 60 minutes).",
+        "Keep transaction IDs, UTR numbers, and screenshots.",
+        "Report on cybercrime.gov.in.",
+        "Notify your bank right away to freeze the beneficiary."
+      ],
+      "safety_tip": "The golden hour after fraud is critical — call 1930 first."
+    }
+  ]
+}

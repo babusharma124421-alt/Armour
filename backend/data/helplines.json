@@ -1,0 +1,68 @@
+{
+  "helplines": [
+    {
+      "id": 1,
+      "name": "National Cyber Crime Helpline",
+      "phone": "1930",
+      "availability": "24/7",
+      "website": "https://www.cybercrime.gov.in",
+      "description": "Report cyber financial fraud and online crime. Call immediately if money was lost."
+    },
+    {
+      "id": 2,
+      "name": "National Cyber Crime Reporting Portal",
+      "phone": "1930",
+      "availability": "24/7",
+      "website": "https://cybercrime.gov.in",
+      "description": "File an online complaint for any cyber crime including impersonation."
+    },
+    {
+      "id": 3,
+      "name": "Women Helpline (Domestic Abuse / Distress)",
+      "phone": "181",
+      "availability": "24/7",
+      "website": "",
+      "description": "Support and assistance for women in distress."
+    },
+    {
+      "id": 4,
+      "name": "Police Emergency",
+      "phone": "112",
+      "availability": "24/7",
+      "website": "",
+      "description": "National emergency number for police, fire, and medical help."
+    },
+    {
+      "id": 5,
+      "name": "RBI Ombudsman (Banking Complaints)",
+      "phone": "14448",
+      "availability": "Weekdays 9:30 AM - 5:15 PM",
+      "website": "https://cms.rbi.org.in",
+      "description": "For unresolved banking, card, and digital transaction complaints."
+    },
+    {
+      "id": 6,
+      "name": "Telecom Consumer Complaint",
+      "phone": "198",
+      "availability": "24/7",
+      "website": "",
+      "description": "Report spam, phishing, and fraudulent calls/SMS to your operator."
+    },
+    {
+      "id": 7,
+      "name": "DoT / TRAI Unsolicited Communication",
+      "phone": "1909",
+      "availability": "24/7",
+      "website": "https://www.nccptrai.gov.in",
+      "description": "Register DND and report unwanted commercial / scam communication."
+    },
+    {
+      "id": 8,
+      "name": "SBI Customer Care (Fraud Reporting)",
+      "phone": "1800-111-109",
+      "availability": "24/7",
+      "website": "https://bank.sbi",
+      "description": "Immediately block cards or report unauthorized transactions."
+    }
+  ]
+}
