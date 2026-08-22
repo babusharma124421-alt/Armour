@@ -1,0 +1,88 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "A caller says they are from CBI and your SIM will be disconnected unless you 'verify' your Aadhaar by pressing a key. What should you do?",
+      "options": [
+        "Press the key to verify immediately",
+        "Share Aadhaar number to avoid disconnection",
+        "Hang up and verify by calling the official CBI/DoT number yourself",
+        "Transfer a small 'verification fee'"
+      ],
+      "answer": 2,
+      "explanation": "Real agencies never call to demand Aadhaar verification, OTP, or fees. Always hang up and verify independently."
+    },
+    {
+      "id": 2,
+      "question": "Which phrase is a classic 'digital arrest' scam signal?",
+      "options": [
+        "Your parcel has been delivered",
+        "You are under digital arrest and must stay on the line",
+        "Your electricity bill is due tomorrow",
+        "We are calling from your office HR"
+      ],
+      "answer": 1,
+      "explanation": "'Digital arrest' is a fake tactic used to scare victims into following instructions and transferring money."
+    },
+    {
+      "id": 3,
+      "question": "A caller asks you to install AnyDesk / TeamViewer on your phone to 'fix a problem'. This is:",
+      "options": [
+        "Normal bank procedure",
+        "A safe remote support request",
+        "A red flag — fraudsters use it to control your device and steal money",
+        "Required for KYC updates"
+      ],
+      "answer": 2,
+      "explanation": "Giving remote access lets scammers see your screen, read OTPs, and initiate transactions."
+    },
+    {
+      "id": 4,
+      "question": "You get an SMS saying you won a lottery and must pay a 'processing fee' to claim it. You should:",
+      "options": [
+        "Pay the fee, it is a small amount",
+        "Ignore and report the number as spam",
+        "Share your bank details to receive the prize",
+        "Forward it to friends"
+      ],
+      "answer": 1,
+      "explanation": "Legitimate lotteries never ask winners to pay fees. This is an advance-fee scam."
+    },
+    {
+      "id": 5,
+      "question": "What is the correct number to report cyber financial fraud in India?",
+      "options": [
+        "100",
+        "1930",
+        "181",
+        "139"
+      ],
+      "answer": 1,
+      "explanation": "Call 1930 immediately if money was lost in a cyber fraud. The faster you report, the higher the chance of freezing funds."
+    },
+    {
+      "id": 6,
+      "question": "A voice that sounds exactly like a relative calls asking urgently for money. What is the safest response?",
+      "options": [
+        "Send the money right away",
+        "Ask a personal question only the real person would know and call them back on a known number",
+        "Share OTP if they ask",
+        "Install the app they suggest"
+      ],
+      "answer": 1,
+      "explanation": "AI voice cloning can mimic voices. Verify identity with a secret/personal question and call back on a saved number."
+    },
+    {
+      "id": 7,
+      "question": "A 'bank executive' asks for your OTP, CVV, or UPI PIN to 'block a fraudulent transaction'. You should:",
+      "options": [
+        "Give them the OTP so they can block it",
+        "Provide CVV but not OTP",
+        "Never share OTP/CVV/UPI PIN — no genuine bank ever asks for these",
+        "Tell them half the OTP"
+      ],
+      "answer": 2,
+      "explanation": "OTP, CVV, and UPI PIN are secrets. Anyone asking for them is a fraudster, regardless of caller ID."
+    }
+  ]
+}

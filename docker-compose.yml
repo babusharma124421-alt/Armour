@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: armour-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////data/armour.db
+      - UPLOAD_DIR=/data/uploads
+      - FAST2SMS_API_KEY=${FAST2SMS_API_KEY:-}
+    volumes:
+      - armour-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: armour-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_URL=http://backend:8000
+      - NEXT_TELEMETRY_DISABLED=1
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  armour-data:

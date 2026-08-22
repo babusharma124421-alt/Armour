@@ -1,0 +1,116 @@
+{
+  "behavior_categories": {
+    "urgency": {
+      "patterns": [
+        "turant",
+        "तुरंत",
+        "abhi",
+        "अभी",
+        "urgent",
+        "immediately",
+        "jaldi",
+        "जल्दी",
+        "der na kar",
+        "देर न कर",
+        "right now",
+        "fauran",
+        "फौरन",
+        "time.?nahi",
+        "समय.?कम"
+      ]
+    },
+    "threats": {
+      "patterns": [
+        "giraftari",
+        "गिरफ्तारी",
+        "giraftar",
+        "गिरफ्तार",
+        "freeze",
+        "फ्रीज",
+        "arrest",
+        "warrant",
+        "वारंट",
+        "case.?darj",
+        "legal action",
+        "कानूनी कार्रवाई",
+        "jail",
+        "जेल",
+        "block.?account",
+        "account.?band"
+      ]
+    },
+    "authority_claims": {
+      "patterns": [
+        "\\bcbi\\b",
+        "सीबीआई",
+        "police",
+        "पुलिस",
+        "income.?tax",
+        "आयकर",
+        "government",
+        "सरकार",
+        "\\bed\\b",
+        "ईडी",
+        "official",
+        "अधिकारी",
+        "\\brbi\\b",
+        "आरबीआई",
+        "cyber.?cell",
+        "officer",
+        "अफसर"
+      ]
+    },
+    "secrecy_requests": {
+      "patterns": [
+        "don.?t.?tell",
+        "न बताएं",
+        "kisi ko mat",
+        "किसी को मत",
+        "secret",
+        "गुप्त",
+        "don.?t.?inform",
+        "confidential",
+        "गोपनीय",
+        "phone.?mat.?kat",
+        "line.?par.?raho",
+        "do not disconnect"
+      ]
+    },
+    "financial_pressure": {
+      "patterns": [
+        "transfer",
+        "ट्रांसफर",
+        "paise",
+        "पैसे",
+        "रुपय",
+        "pay",
+        "भुगतान",
+        "deposit",
+        "जमा",
+        "amount",
+        "रकम",
+        "rupai?ye",
+        "account",
+        "खाता",
+        "otp",
+        "ओटीपी",
+        "upi",
+        "cvv",
+        "kyc"
+      ]
+    },
+    "remote_access_pressure": {
+      "patterns": [
+        "anydesk",
+        "एनीडेस्क",
+        "teamviewer",
+        "टीमव्यूअर",
+        "quick.?support",
+        "download.?app",
+        "ऐप.?डाउनलोड",
+        "install.?app",
+        "screen.?share"
+      ]
+    }
+  }
+}

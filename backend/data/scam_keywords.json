@@ -1,0 +1,114 @@
+{
+  "keywords": {
+    "authority_impersonation": {
+      "en": [
+        "cbi", "police", "income tax", "ed", "enforcement directorate",
+        "customs", "federal agent", "government official", "cyber cell",
+        "crime branch", "officer", "investigation officer", "rbi",
+        "trai", "department"
+      ],
+      "hi": [
+        "सीबीआई", "पुलिस", "आयकर", "ईडी", "सीमा शुल्क",
+        "सरकारी अधिकारी", "साइबर सेल", "अपराध शाखा", "अधिकारी",
+        "जांच अधिकारी", "आरबीआई", "विभाग"
+      ],
+      "patterns": [
+        "main cbi se", "yeh police department hai", "income tax department",
+        "hum rbi se bol rahe", "cyber crime branch", "aapki giraftari",
+        "warrant", "legal action"
+      ]
+    },
+    "digital_arrest": {
+      "en": [
+        "digital arrest", "online arrest", "e-arrest", "cyber arrest",
+        "arrest warrant", "parole", "custody"
+      ],
+      "hi": [
+        "डिजिटल गिरफ्तारी", "ऑनलाइन गिरफ्तारी", "गिरफ्तारी",
+        "गिरफ्तार वारंट", "हिरासत"
+      ],
+      "patterns": [
+        "aapki digital arrest", "turant giraftari", "arrest warrant",
+        "aapko giraftar", "digital arrest kar"
+      ]
+    },
+    "financial_threat": {
+      "en": [
+        "freeze account", "freeze your account", "card blocked",
+        "transfer money", "verify payment", "urgent payment",
+        "account freeze", "money laundering", "black money",
+        "kyc update", "link aadhaar", "bank account", "otp",
+        "up pin", "cvv", "net banking", "refund"
+      ],
+      "hi": [
+        "खाता फ्रीज", "कार्ड ब्लॉक", "रुपये भेजें", "तुरंत भुगतान",
+        "पैसे ट्रांसफर", "केवाईसी", "आधार लिंक", "बैंक खाता",
+        "ओटीपी", "यूपीआई पिन", "सीवीवी", "नेट बैंकिंग", "रिफंड"
+      ],
+      "patterns": [
+        "account freeze hone wala hai", "paise bhej do",
+        "account verify karo", "otp batao", "kyc complete karo",
+        "nahi to account freeze", "paise transfer karo"
+      ]
+    },
+    "urgency": {
+      "en": [
+        "urgent", "immediately", "right now", "don't delay", "hurry",
+        "as soon as possible", "last chance", "within minutes",
+        "time is running", "act fast"
+      ],
+      "hi": [
+        "तुरंत", "अभी", "जल्दी", "देर न करें", "फौरन",
+        "तत्काल", "मौका हाथ से", "समय कम है"
+      ],
+      "patterns": [
+        "abhi kar do", "time nahi hai", "turant karo",
+        "abhi nahi to", "jaldi kijiye"
+      ]
+    },
+    "secrecy": {
+      "en": [
+        "don't tell", "do not tell", "keep it secret", "don't inform",
+        "confidential", "don't share with", "between us", "don't call",
+        "stay on the line"
+      ],
+      "hi": [
+        "न बताएं", "गुप्त", "किसी को मत बताना", "गोपनीय",
+        "सूचना न दें", "लाइन पर रहें", "फोन काटें नहीं"
+      ],
+      "patterns": [
+        "kisi ko mat batana", "phone mat katna", "line par raho",
+        "yeh secret rahega"
+      ]
+    },
+    "remote_access": {
+      "en": [
+        "anydesk", "teamviewer", "quick support", "screen share",
+        "download app", "install app", "quick support app",
+        "remote access", "verify your screen"
+      ],
+      "hi": [
+        "एनीडेस्क", "टीमव्यूअर", "ऐप डाउनलोड", "ऐप इंस्टॉल",
+        "स्क्रीन शेयर"
+      ],
+      "patterns": [
+        "anydesk download karo", "app install karo",
+        "screen share karo", "quick support"
+      ]
+    },
+    "prize_scam": {
+      "en": [
+        "lottery", "prize money", "you have won", "winner",
+        "claim your prize", "lucky draw", "voucher", "gift card"
+      ],
+      "hi": [
+        "लॉटरी", "इनाम", "पुरस्कार राशि", "विजेता",
+        "लकी ड्रा", "वाउचर", "गिफ्ट कार्ड"
+      ],
+      "patterns": [
+        "aap lottery jeet gaye", "inaam mila hai",
+        "prize claim karo"
+      ]
+    }
+  }
+}
