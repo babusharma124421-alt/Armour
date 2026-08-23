@@ -35,6 +35,18 @@ def test_health():
     assert r.json()["status"] == "healthy"
 
 
+def test_api_status():
+    r = client.get("/api/status")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok"
+    assert body["config"]["voice_model_name"]
+    assert 0.0 <= body["config"]["voice_fake_threshold"] <= 1.0
+    vm = body["voice_model"]
+    assert vm["model_name"] == body["config"]["voice_model_name"]
+    assert vm["mode"] in ("not_loaded", "model", "heuristic")
+
+
 def test_caller_check_seeded_number():
     r = client.post("/api/caller-check", json={"phone_number": "9876543210"})
     assert r.status_code == 200
@@ -146,3 +158,32 @@ def test_full_text_only_analysis():
 def test_full_requires_audio_or_transcript():
     r = client.post("/api/analyze/full", data={})
     assert r.status_code == 400
+
+
+def test_full_voice_failure_is_non_fatal(monkeypatch):
+    """If voice analysis blows up, /api/analyze/full must still succeed
+    using the remaining signals (script, behavior, caller, fusion)."""
+    import routers.analyze as analyze_router
+
+    def _boom(_data):
+        raise RuntimeError("model exploded")
+
+    monkeypatch.setattr(analyze_router.voice_analyzer, "analyze_bytes", _boom)
+
+    sig = np.sin(2 * np.pi * 440 * np.linspace(0, 1, 16000)).astype(np.float32)
+    f, name = _wav_upload(sig)
+    try:
+        r = client.post(
+            "/api/analyze/full",
+            files={"audio_file": (name, f, "audio/wav")},
+            data={"transcript": "Main CBI se bol raha hoon, turant paise transfer karo"},
+        )
+    finally:
+        f.close()
+
+    assert r.status_code == 200, r.text
+    data = r.json()
+    assert data["voice"]["mode"] == "error"
+    assert data["voice"]["classification"] == "UNKNOWN"
+    assert "error" in data["voice"]
+    assert data["risk"]["final_fraud_risk_score"] > 0

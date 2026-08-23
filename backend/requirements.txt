@@ -8,12 +8,6 @@ aiofiles>=23.2
 numpy>=1.26
 soundfile>=0.12
 
-# Optional ML stack — install for production model inference.
-# The backend degrades gracefully if these are missing (no network / sandbox).
-# Install CPU torch:
-#   pip install torch --index-url https://download.pytorch.org/whl/cpu
-#   pip install transformers openai-whisper
-# torch
-# transformers
-# openai-whisper
-# librosa
+# Optional ML stack — see requirements-ml.txt for production model inference
+# (torch, transformers, openai-whisper, librosa). The backend degrades
+# gracefully if these are missing (no network / sandbox).

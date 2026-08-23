@@ -1,0 +1,15 @@
+# Optional ML stack for real model inference (deepfake detection + Whisper STT).
+#
+# The backend works without these (it degrades to an acoustic heuristic for
+# voice analysis and requires pasted transcripts for script scanning).
+# Install on top of requirements.txt for production:
+#
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements-ml.txt
+#
+# (Use the default PyPI torch wheel instead if you have a CUDA GPU.)
+
+torch>=2.1
+transformers>=4.38
+openai-whisper>=20231117
+librosa>=0.10
