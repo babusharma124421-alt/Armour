@@ -15,6 +15,26 @@ else:
 
 # Max audio length (seconds) for analysis
 MAX_AUDIO_SECONDS = int(os.getenv("MAX_AUDIO_SECONDS", "30"))
+
+# ------------------------------------------------------------------ #
+# Voice authenticity (deepfake) model
+# ------------------------------------------------------------------ #
+# HuggingFace model id used for deepfake/synthetic-speech detection.
+# The label mapping is read dynamically from the model's `id2label`
+# config at load time (e.g. {0: "fake", 1: "real"} for the default
+# model), so swapping models does not require code changes.
+VOICE_MODEL_NAME = os.getenv(
+    "VOICE_MODEL_NAME", "Sara1708/deepfake-audio-wav2vec2"
+)
+
+# Probability-of-fake above which a clip is classified SYNTHETIC.
+VOICE_FAKE_THRESHOLD = float(os.getenv("VOICE_FAKE_THRESHOLD", "0.5"))
+
+# Eagerly load the ML models at startup (instead of lazily on the first
+# request). Recommended in production so the first user request is fast.
+PRELOAD_MODELS = os.getenv("PRELOAD_MODELS", "false").strip().lower() in (
+    "1", "true", "yes", "on",
+)
 # Target sample rate for models
 TARGET_SR = 16000
 # Max upload size in bytes (~15 MB)

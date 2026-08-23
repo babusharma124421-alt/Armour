@@ -159,12 +159,29 @@ async def full_analysis(
     if audio_file is not None:
         data = await _read_upload(audio_file)
 
-    # 1. Voice authenticity (skip if no audio provided)
+    # 1. Voice authenticity (skip if no audio provided).
+    #    Voice failures are NON-FATAL here: the rest of the pipeline
+    #    (transcription, keywords, behavior, caller check, fusion) still
+    #    runs and the response reports the degraded voice component.
     if data is not None:
         try:
             voice = voice_analyzer.analyze_bytes(data)
         except Exception as exc:  # noqa: BLE001
-            raise HTTPException(status_code=400, detail=f"Voice analysis failed: {exc}")
+            logger.warning("Voice analysis failed (continuing without it): %s", exc)
+            voice = {
+                "voice_authenticity_score": 0.0,
+                "confidence": 0.0,
+                "classification": "UNKNOWN",
+                "raw_logits": {"human": 0.0, "synthetic": 0.0},
+                "model_name": "not-run",
+                "mode": "error",
+                "processing_time_ms": 0,
+                "error": str(exc),
+                "model_note": (
+                    "Voice authenticity analysis failed; the risk score was "
+                    "computed from the remaining signals only."
+                ),
+            }
     else:
         voice = {
             "voice_authenticity_score": 0.0,

@@ -3,8 +3,13 @@
 Two modes:
 
 1. **Real model mode** (production): loads the HuggingFace model
-   `MelodyMachine/Deepfake-audio-detection-V2` via Wav2Vec2 / transformers.
-   Activated automatically when the packages + network access are available.
+   configured via ``VOICE_MODEL_NAME`` (default
+   ``Sara1708/deepfake-audio-wav2vec2``, a Wav2Vec2 checkpoint fine-tuned
+   on ASVspoof 2019 LA) via transformers. The fake/real label indices are
+   resolved **dynamically** from the model's ``id2label`` config (for the
+   default model that is ``{0: "fake", 1: "real"}``), so swapping models
+   never silently flips the score. Activated automatically when the
+   packages + network access are available.
 
 2. **Heuristic fallback mode** (this sandbox, where HuggingFace is
    unreachable and torch is not installed): computes a transparent set of
@@ -17,16 +22,73 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Optional
+from typing import Optional, Tuple
 
 import numpy as np
 
-from config import TARGET_SR
+from config import TARGET_SR, VOICE_FAKE_THRESHOLD, VOICE_MODEL_NAME
 from services.audio_utils import load_audio, rms, safe_db
 
 logger = logging.getLogger("armour.voice")
 
-MODEL_NAME = "MelodyMachine/Deepfake-audio-detection-V2"
+MODEL_NAME = VOICE_MODEL_NAME
+
+# Label aliases used to resolve which output index means "fake"/"real"
+# from a model's id2label mapping.
+_FAKE_ALIASES = ("fake", "spoof", "synthetic", "deepfake", "generated", "ai")
+_REAL_ALIASES = ("real", "bonafide", "bona-fide", "bona_fide", "human", "genuine")
+
+
+def resolve_label_indices(id2label: Optional[dict]) -> Tuple[int, int]:
+    """Resolve (fake_index, real_index) from a model's ``id2label`` mapping.
+
+    Handles string or int keys (HF configs often serialise keys as strings),
+    arbitrary casing, and common label aliases (fake/spoof/synthetic vs.
+    real/bonafide/human). Falls back to the conventional ``(1, 0)``
+    (index 1 = fake) when the mapping is missing or unrecognisable —
+    matching the previous hard-coded behaviour.
+    """
+    fallback = (1, 0)
+    if not id2label:
+        logger.warning(
+            "Model has no id2label config; assuming index 1 = fake, 0 = real."
+        )
+        return fallback
+
+    normalized: dict[int, str] = {}
+    for key, value in id2label.items():
+        try:
+            idx = int(key)
+        except (TypeError, ValueError):
+            continue
+        normalized[idx] = str(value).strip().lower()
+
+    fake_idx: Optional[int] = None
+    real_idx: Optional[int] = None
+    for idx, label in normalized.items():
+        if fake_idx is None and any(a in label for a in _FAKE_ALIASES):
+            fake_idx = idx
+        elif real_idx is None and any(a in label for a in _REAL_ALIASES):
+            real_idx = idx
+
+    # If only one side matched in a binary model, infer the other.
+    if fake_idx is not None and real_idx is None and len(normalized) == 2:
+        real_idx = next(i for i in normalized if i != fake_idx)
+    if real_idx is not None and fake_idx is None and len(normalized) == 2:
+        fake_idx = next(i for i in normalized if i != real_idx)
+
+    if fake_idx is None or real_idx is None:
+        logger.warning(
+            "Could not resolve fake/real labels from id2label=%s; "
+            "falling back to index 1 = fake, 0 = real.", id2label,
+        )
+        return fallback
+
+    logger.info(
+        "Resolved model labels: fake=index %d, real=index %d (id2label=%s)",
+        fake_idx, real_idx, id2label,
+    )
+    return fake_idx, real_idx
 
 
 class VoiceAuthenticityAnalyzer:
@@ -38,6 +100,9 @@ class VoiceAuthenticityAnalyzer:
         self._torch = None
         self._mode: Optional[str] = None
         self._load_error: Optional[str] = None
+        self._fake_index: int = 1
+        self._real_index: int = 0
+        self._id2label: Optional[dict] = None
 
     # ------------------------------------------------------------------ #
     # Model loading
@@ -58,12 +123,31 @@ class VoiceAuthenticityAnalyzer:
             self._model = AutoModelForAudioClassification.from_pretrained(MODEL_NAME)
             self._model.eval()
             self._torch = torch
+            self._id2label = dict(getattr(self._model.config, "id2label", None) or {})
+            self._fake_index, self._real_index = resolve_label_indices(self._id2label)
             self._mode = "model"
             logger.info("Deepfake model loaded (model mode).")
         except Exception as exc:  # noqa: BLE001
             logger.warning("Falling back to heuristic voice analysis: %s", exc)
             self._mode = "heuristic"
             self._load_error = str(exc)
+
+    def preload(self) -> None:
+        """Eagerly load the model (used when PRELOAD_MODELS is enabled)."""
+        self._ensure_model()
+
+    def status(self) -> dict:
+        """Introspection for the /api/status endpoint (never raises)."""
+        return {
+            "model_name": MODEL_NAME,
+            "mode": self._mode or "not_loaded",
+            "loaded": self._mode == "model",
+            "fake_threshold": VOICE_FAKE_THRESHOLD,
+            "id2label": self._id2label,
+            "fake_index": self._fake_index if self._mode == "model" else None,
+            "real_index": self._real_index if self._mode == "model" else None,
+            "load_error": self._load_error,
+        }
 
     # ------------------------------------------------------------------ #
     # Public API
@@ -79,13 +163,13 @@ class VoiceAuthenticityAnalyzer:
             result = self._analyze_heuristic(waveform, sr)
 
         result["processing_time_ms"] = int((time.time() - start) * 1000)
-        result["model_name"] = "Wav2Vec2-deepfake-v2" if self._mode == "model" else "acoustic-heuristic-v1"
+        result["model_name"] = MODEL_NAME if self._mode == "model" else "acoustic-heuristic-v1"
         result["mode"] = self._mode
         result["duration_seconds"] = round(waveform.shape[0] / sr, 2)
         if self._mode == "heuristic" and self._load_error:
             result["model_note"] = (
                 "Pretrained model unavailable in this environment; using an "
-                "acoustic heuristic. Production uses MelodyMachine/Deepfake-audio-detection-V2."
+                f"acoustic heuristic. Production uses {MODEL_NAME}."
             )
         return result
 
@@ -102,15 +186,21 @@ class VoiceAuthenticityAnalyzer:
         probs = torch.softmax(logits, dim=-1).squeeze()
         probs_list = [float(p) for p in probs.tolist()] if hasattr(probs, "tolist") else [float(probs)]
 
-        # Model labels are usually ["real", "fake"]; index 1 = synthetic.
-        synthetic_score = probs_list[1] if len(probs_list) > 1 else probs_list[0]
-        human_score = 1.0 - synthetic_score if len(probs_list) > 1 else 1.0 - synthetic_score
-        confidence = max(probs_list) if len(probs_list) > 1 else synthetic_score
+        # Label indices are resolved dynamically from the model's id2label
+        # config (e.g. {0: "fake", 1: "real"} for Sara1708/deepfake-audio-wav2vec2).
+        if len(probs_list) > 1:
+            synthetic_score = probs_list[self._fake_index]
+            human_score = probs_list[self._real_index]
+            confidence = max(probs_list)
+        else:
+            synthetic_score = probs_list[0]
+            human_score = 1.0 - synthetic_score
+            confidence = synthetic_score
 
         return {
             "voice_authenticity_score": round(synthetic_score, 4),
             "confidence": round(confidence, 4),
-            "classification": "SYNTHETIC" if synthetic_score > 0.5 else "HUMAN",
+            "classification": "SYNTHETIC" if synthetic_score > VOICE_FAKE_THRESHOLD else "HUMAN",
             "raw_logits": {
                 "human": round(human_score, 4),
                 "synthetic": round(synthetic_score, 4),
@@ -159,7 +249,7 @@ class VoiceAuthenticityAnalyzer:
         return {
             "voice_authenticity_score": synthetic_score,
             "confidence": min(confidence, 0.95),
-            "classification": "SYNTHETIC" if synthetic_score > 0.5 else "HUMAN",
+            "classification": "SYNTHETIC" if synthetic_score > VOICE_FAKE_THRESHOLD else "HUMAN",
             "raw_logits": {
                 "human": human_score,
                 "synthetic": synthetic_score,

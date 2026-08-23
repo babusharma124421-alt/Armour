@@ -26,7 +26,7 @@ Next.js (TypeScript, Tailwind)  ──HTTP──▶  FastAPI (Python)
 
 | # | Feature | What it does |
 |---|---------|--------------|
-| 1 | **Voice Check** | Detects AI-generated / cloned / synthetic speech (`MelodyMachine/Deepfake-audio-detection-V2`, Wav2Vec2) |
+| 1 | **Voice Check** | Detects AI-generated / cloned / synthetic speech (`Sara1708/deepfake-audio-wav2vec2`, Wav2Vec2, configurable via `VOICE_MODEL_NAME`) |
 | 2 | **Script Scanner** | Whisper transcription (Hindi/English/Hinglish) + 70+ scam-pattern keyword matching |
 | 3 | **Behavior Score** | Detects urgency, threats, authority claims, secrecy, financial & remote-access pressure |
 | 4 | **Risk Report** | Weighted fusion (Voice 30 % · Script 40 % · Behavior 20 % · Caller 10 %) into a 0–100 score |
@@ -162,8 +162,11 @@ Interactive OpenAPI docs: <http://localhost:8000/docs>
 
 1. **Audio capture:** The browser records 16 kHz mono WAV directly via the
    Web Audio API (no ffmpeg/codec issues).
-2. **Voice authenticity:** `MelodyMachine/Deepfake-audio-detection-V2`
-   returns `synthetic` probability. If torch/transformers are missing, a
+2. **Voice authenticity:** `Sara1708/deepfake-audio-wav2vec2` (configurable
+   via `VOICE_MODEL_NAME`; fake/real output indices are read dynamically
+   from the model's `id2label` config) returns `synthetic` probability,
+   classified against `VOICE_FAKE_THRESHOLD`. If torch/transformers are
+   missing, a
    transparent **acoustic heuristic** (crest factor, spectral flux, ZCR
    variance, high-frequency ratio, RMS dynamics) provides an explainable
    fallback; the response includes `mode: "heuristic"` so the UI is honest.

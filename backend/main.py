@@ -6,9 +6,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from config import CORS_ORIGINS
+from config import CORS_ORIGINS, PRELOAD_MODELS, VOICE_FAKE_THRESHOLD, VOICE_MODEL_NAME
 from database import init_db
 from routers import analyze, awareness, caller, emergency, history
+from services.voice_authenticity import analyzer as voice_analyzer
 
 logging.basicConfig(
     level=logging.INFO,
@@ -21,6 +22,12 @@ logger = logging.getLogger("armour")
 async def lifespan(app: FastAPI):
     logger.info("Initialising database ...")
     init_db()
+    if PRELOAD_MODELS:
+        logger.info("PRELOAD_MODELS enabled — loading voice model at startup ...")
+        try:
+            voice_analyzer.preload()
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Model preload failed (will retry lazily): %s", exc)
     logger.info("ARMOUR backend ready.")
     yield
 
@@ -55,6 +62,25 @@ def root():
 @app.get("/health")
 def health():
     return {"status": "healthy", "service": "armour-api"}
+
+
+@app.get("/api/status")
+def api_status():
+    """Runtime status: which ML models are configured/loaded and how.
+
+    Lets the frontend (and operators) verify whether real model inference
+    or the heuristic fallback is active, without triggering a model load.
+    """
+    return {
+        "service": "armour-api",
+        "status": "ok",
+        "voice_model": voice_analyzer.status(),
+        "config": {
+            "voice_model_name": VOICE_MODEL_NAME,
+            "voice_fake_threshold": VOICE_FAKE_THRESHOLD,
+            "preload_models": PRELOAD_MODELS,
+        },
+    }
 
 
 app.include_router(analyze.router)
